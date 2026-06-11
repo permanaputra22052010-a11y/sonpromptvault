@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Prompt - SonAI</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prompt.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/logo.svg" alt="SonAI" class="logo-img">
+                <span>SonAI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="index.html#prompts">Prompt</a>
+                <a href="index.html#trending">Trending</a>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+                <div id="userStatus"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="promptDetail" class="prompt-detail">
+            <div class="loading-spinner"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 SonAI. Made with <i class="fas fa-heart"></i> by Son & SonAi Family</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toastNotification" class="toast-notification">
+        <span class="toast-icon"></span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script type="module" src="js/prompt.js"></script>
+</body>
+</html>

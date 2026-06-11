@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="50%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Lingkaran Luar -->
+  <rect x="10" y="10" width="100" height="100" rx="25" fill="#0a0a2e" stroke="url(#grad)" stroke-width="2"/>
+  
+  <!-- Huruf S -->
+  <text x="60" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="url(#grad)">
+    S
+  </text>
+  
+  <!-- Teks SonAI -->
+  <text x="60" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#a855f7" letter-spacing="2">
+    SonAI
+  </text>
+</svg>

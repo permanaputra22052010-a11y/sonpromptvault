@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SonAI Admin</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a, #1a0033);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-container {
+            background: rgba(20,20,40,0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 3rem;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid rgba(168,85,247,0.3);
+            text-align: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+        }
+        h2 { color: white; margin-bottom: 0.5rem; }
+        p { color: #aaa; margin-bottom: 2rem; }
+        .google-btn {
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: 0.3s;
+        }
+        .google-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #a855f7;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #888;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #a855f7; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">SonAI</div>
+        <h2>Login ke Admin Panel</h2>
+        <p>Gunakan akun Google dengan email <strong>admin@sonai.com</strong></p>
+        <button class="google-btn" onclick="loginWithGoogle()">
+            <i class="fab fa-google"></i> Login dengan Google
+        </button>
+        <br>
+        <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    </div>
+
+    <script type="module">
+        import { auth, provider } from './js/firebase.js';
+        import { signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        
+        window.loginWithGoogle = async () => {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                if (result.user.email === 'admin@sonai.com') {
+                    window.location.href = 'admin.html';
+                } else {
+                    alert('Akses ditolak. Hanya admin yang bisa masuk.');
+                    await auth.signOut();
+                }
+            } catch (error) {
+                alert('Login gagal: ' + error.message);
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="SonAI - Koleksi prompt AI terbaik, gratis dan berkualitas">
+    <title>SonAI | Prompt Vault Premium</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader"></div>
+        <p>⚡ Memuat SonAI Vault ⚡</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/logo.svg" alt="SonAI Logo" class="logo-img">
+                <span>SonAI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Beranda</a>
+                <a href="#prompts" class="nav-link">Prompt</a>
+                <a href="#trending" class="nav-link">Trending</a>
+                <a href="#about" class="nav-link">Tentang</a>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div id="userStatus" class="user-status">
+                    <button id="loginBtn" class="login-btn">🔐 Masuk</button>
+                </div>
+                <button id="mobileMenuBtn" class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-glow"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-new">✨ Platform Premium</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">SonAI</span>
+                        <br>Prompt Vault
+                    </h1>
+                    <p class="hero-desc">
+                        Koleksi prompt terbaik yang dikurasi khusus untuk komunitas AI enthusiast.
+                        Semua prompt <strong>gratis</strong>, berkualitas, dan terus diperbarui.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalPrompts">0</span>
+                            <span class="stat-label">Total Prompt</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalCategories">12</span>
+                            <span class="stat-label">Kategori</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="activeUsers">1.2K</span>
+                            <span class="stat-label">Pengguna Aktif</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#prompts" class="btn-primary">
+                            <i class="fas fa-rocket"></i> Mulai Eksplorasi
+                        </a>
+                        <div class="channel-links">
+                            <a href="https://whatsapp.com/channel/0029Vb7SVBMDJ6Gw3v5muR1i" target="_blank" class="channel-btn whatsapp">
+                                <i class="fab fa-whatsapp"></i> Saluran WhatsApp
+                            </a>
+                            <a href="https://t.me/sonai" target="_blank" class="channel-btn telegram">
+                                <i class="fab fa-telegram"></i> Grup Chat
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <div class="floating-card-1">
+                        <i class="fas fa-brain"></i>
+                        <span>50+ Prompt</span>
+                    </div>
+                    <div class="floating-card-2">
+                        <i class="fas fa-bolt"></i>
+                        <span>AI Jailbreak</span>
+                    </div>
+                    <div class="floating-card-3">
+                        <i class="fas fa-star"></i>
+                        <span>Trending</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section class="search-section" id="prompts">
+            <div class="container">
+                <div class="search-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-search"></i> Jelajahi Prompt
+                    </h2>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">Semua</button>
+                        <button class="filter-btn" data-filter="ChatGPT">ChatGPT</button>
+                        <button class="filter-btn" data-filter="Gemini">Gemini</button>
+                        <button class="filter-btn" data-filter="DeepSeek">DeepSeek</button>
+                        <button class="filter-btn" data-filter="Claude">Claude</button>
+                        <button class="filter-btn" data-filter="Jailbreak">Jailbreak</button>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari prompt berdasarkan judul, isi, atau pembuat...">
+                    <button id="clearSearch" class="clear-search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="sort-options">
+                    <span>Urutkan:</span>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="popular">Terpopuler</option>
+                        <option value="trending">Trending</option>
+                    </select>
+                </div>
+                <div id="promptsContainer" class="prompts-grid">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="loadMoreBtn" class="load-more">
+                    <button class="btn-secondary">Muat Lebih Banyak <i class="fas fa-arrow-down"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="trending-section" id="trending">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i> Trending Minggu Ini
+                </h2>
+                <div class="trending-grid" id="trendingContainer">
+                    <!-- Trending cards will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="about-card">
+                    <div class="about-content">
+                        <h2><i class="fas fa-info-circle"></i> Tentang SonAI</h2>
+                        <p>
+                            <strong>SonAI</strong> adalah platform kurasi prompt AI terbaik yang didedikasikan untuk 
+                            komunitas AI enthusiast di Indonesia. Kami menyediakan berbagai prompt berkualitas 
+                            untuk model AI seperti ChatGPT, Gemini, Claude, DeepSeek, dan lainnya.
+                        </p>
+                        <p>
+                            Semua prompt di sini <strong>gratis</strong>, bebas dipakai, dan terus diperbarui. 
+                            Jika Anda merasa terbantu, yuk dukung komunitas SonAI biar makin berkembang!
+                        </p>
+                        <div class="about-features">
+                            <div class="feature">
+                                <i class="fas fa-database"></i>
+                                <span>100+ Prompt Premium</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-users"></i>
+                                <span>Komunitas Aktif</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Update Berkala</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-gem"></i>
+                                <span>100% Gratis</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-join">
+                        <h3>💬 Gabung Komunitas Kami</h3>
+                        <div class="join-buttons">
+                            <a href="https://whatsapp.com/channel/0029Vb7SVBMDJ6Gw3v5muR1i" target="_blank" class="join-btn wa">
+                                <i class="fab fa-whatsapp"></i> Saluran WhatsApp
+                            </a>
+                            <a href="https://t.me/sonai" target="_blank" class="join-btn tg">
+                                <i class="fab fa-telegram"></i> Grup Telegram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/logo.svg" alt="SonAI" class="footer-logo">
+                    <p>Prompt Vault Premium untuk AI Enthusiast</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Menu</h4>
+                    <a href="index.html">Beranda</a>
+                    <a href="#prompts">Prompt</a>
+                    <a href="#trending">Trending</a>
+                    <a href="#about">Tentang</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Lainnya</h4>
+                    <a href="admin.html" id="adminLink">Admin Panel</a>
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Update Prompt Terbaru</h4>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email Anda">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SonAI. Made with <i class="fas fa-heart"></i> by Son & SonAi Family</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-notification">
+        <span class="toast-icon"></span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

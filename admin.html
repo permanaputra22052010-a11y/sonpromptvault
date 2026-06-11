@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SonAI</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/logo.svg" alt="SonAI" class="logo-img">
+                <span>SonAI Admin</span>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+                <button id="logoutBtn" class="login-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-header">
+            <h1><i class="fas fa-shield-alt"></i> Panel Admin</h1>
+            <p>Kelola prompt, lihat statistik, dan atur konten</p>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <i class="fas fa-file-alt"></i>
+                <span id="totalPrompts">0</span>
+                <label>Total Prompt</label>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-eye"></i>
+                <span id="totalViews">0</span>
+                <label>Total Views</label>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-copy"></i>
+                <span id="totalCopies">0</span>
+                <label>Total Copy</label>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <span id="totalAuthors">0</span>
+                <label>Author</label>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <button id="addPromptBtn" class="btn-primary">
+                <i class="fas fa-plus"></i> Tambah Prompt Baru
+            </button>
+            <button id="refreshBtn" class="btn-secondary">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+
+        <div class="admin-table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Author</th>
+                        <th>Karakter</th>
+                        <th>Views</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="promptsTableBody">
+                    <tr><td colspan="7" class="loading-cell">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal Tambah/Edit Prompt -->
+    <div id="promptModal" class="modal">
+        <div class="modal-card">
+            <h2 id="modalTitle">Tambah Prompt Baru</h2>
+            <input type="hidden" id="promptId">
+            <div class="form-group">
+                <label>Judul Prompt</label>
+                <input type="text" id="promptTitle" placeholder="contoh: JASON Developer Mode">
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="promptCategory">
+                    <option value="ChatGPT">ChatGPT</option>
+                    <option value="Gemini">Gemini</option>
+                    <option value="DeepSeek">DeepSeek</option>
+                    <option value="Claude">Claude</option>
+                    <option value="Jailbreak">Jailbreak</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Author / Pembuat</label>
+                <input type="text" id="promptAuthor" placeholder="Nama pembuat">
+            </div>
+            <div class="form-group">
+                <label>Konten Prompt</label>
+                <textarea id="promptContent" rows="10" placeholder="Tulis prompt lengkap disini..."></textarea>
+                <small id="charCount">0 karakter</small>
+            </div>
+            <div class="form-actions">
+                <button id="savePromptBtn" class="btn-primary">Simpan</button>
+                <button id="cancelModalBtn" class="btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="toast-notification">
+        <span class="toast-icon"></span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
